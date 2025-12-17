@@ -1,0 +1,104 @@
+Instructions for Claude Code on Windows PC
+===========================================
+
+Task: Set up and run the GLP REPL on my Windows computer
+
+Step 1: Check if Dart SDK is installed
+---------------------------------------
+Run this command:
+  dart --version
+
+If Dart is NOT installed, install it:
+  1. Download Dart SDK for Windows from: https://dart.dev/get-dart
+  2. Extract the downloaded zip to C:\dart-sdk
+  3. Add C:\dart-sdk\bin to the system PATH
+  4. Verify with: dart --version
+
+Expected: Dart SDK version 3.9.4 or higher (preferably 3.10.1)
+
+
+Step 2: Navigate to the glp_runtime directory
+----------------------------------------------
+The repository should be at one of these locations:
+  - C:\Users\<username>\CC_Grassroot\glp_runtime
+  - Or wherever the CC_Grassroot folder is located on my PC
+
+Navigate there:
+  cd <path-to-CC_Grassroot>\glp_runtime
+
+
+Step 3: Install Dart dependencies
+----------------------------------
+Run this command once (first-time setup):
+  dart pub get
+
+This will download all required packages.
+Expected output: "Got dependencies!"
+
+
+Step 4: Run the REPL
+--------------------
+Option A - Run from source (slower, but always up-to-date):
+  dart run bin/glp_repl.dart
+
+Option B - Compile first, then run (faster):
+  dart compile exe bin/glp_repl.dart -o glp_repl.exe
+  glp_repl.exe
+
+
+Step 5: Verify it works
+-----------------------
+Once the REPL starts, you should see:
+  ╔════════════════════════════════════════╗
+  ║   GLP REPL - Interactive Interpreter   ║
+  ╚════════════════════════════════════════╝
+
+Try these commands:
+  GLP> :help
+  GLP> :quit
+
+
+Optional: Create a batch file for easy launching
+-------------------------------------------------
+Create a file called "start_glp.bat" in the CC_Grassroot folder with:
+
+@echo off
+cd /d %~dp0glp_runtime
+dart run bin/glp_repl.dart
+pause
+
+Then I can just double-click this file to start the REPL.
+
+
+Troubleshooting
+---------------
+1. If "dart: command not found":
+   - Dart is not in PATH
+   - Add C:\dart-sdk\bin to system PATH
+   - Or use full path: C:\dart-sdk\bin\dart.exe
+
+2. If "package not found" errors:
+   - Run: dart pub get
+   - Make sure you're in the glp_runtime directory
+
+3. If "permission denied":
+   - Run Command Prompt as Administrator
+   - Or check file permissions
+
+
+Important Notes
+---------------
+- The REPL loads GLP files from the glp/ subdirectory
+- Standard library files are automatically loaded from glp_runtime/glp/
+- To load your own GLP files, put them in: glp_runtime/glp/
+- The REPL commands start with : (colon), like :quit, :help, :trace
+
+
+Summary
+-------
+Quick start commands:
+  cd <path-to-CC_Grassroot>\glp_runtime
+  dart pub get
+  dart run bin/glp_repl.dart
+
+That's it! The REPL should be running.
